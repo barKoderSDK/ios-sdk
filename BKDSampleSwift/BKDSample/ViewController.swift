@@ -28,11 +28,12 @@ final class ViewController: UIViewController {
     private let barkoderBackgroundColor: UIColor = UIColor(red: 230/255.0, green: 230/255.0, blue: 230/255.0, alpha: 1)
     private let resultsMaximumLines = 2
     private let holderViewCornerRadius = 16.0
-    
+    private let barkoderRed = UIColor(red: 1.00, green: 0.00, blue: 0.13, alpha: 1.00)
+
     private var scanningInProcess: Bool = false {
         didSet {
             scanButton?.configuration?.baseBackgroundColor = scanningInProcess
-                ? UIColor(red: 1.00, green: 0.00, blue: 0.13, alpha: 1.00)
+                ? barkoderRed
                 : UIColor(red: 0.07, green: 0.07, blue: 0.07, alpha: 1.00)
         }
     }
@@ -53,6 +54,20 @@ final class ViewController: UIViewController {
     
     private func setupUI() {
         title = "Barkoder Sample (v\(iBarkoder.GetVersion()))"
+
+        // Red navigation bar, the same red as the scan button, with a white title and status bar
+        let navigationBarAppearance = UINavigationBarAppearance()
+        navigationBarAppearance.configureWithOpaqueBackground()
+        navigationBarAppearance.backgroundColor = barkoderRed
+        navigationBarAppearance.titleTextAttributes = [.foregroundColor: UIColor.white]
+        if let navigationBar = navigationController?.navigationBar {
+            navigationBar.standardAppearance = navigationBarAppearance
+            navigationBar.compactAppearance = navigationBarAppearance
+            navigationBar.scrollEdgeAppearance = navigationBarAppearance
+            navigationBar.compactScrollEdgeAppearance = navigationBarAppearance
+            navigationBar.tintColor = .white
+            navigationBar.barStyle = .black
+        }
 
         view.backgroundColor = UIColor(red: 0.96, green: 0.96, blue: 0.96, alpha: 1.00)
         
